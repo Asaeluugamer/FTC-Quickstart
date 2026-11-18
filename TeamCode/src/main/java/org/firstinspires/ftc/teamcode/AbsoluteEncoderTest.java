@@ -10,7 +10,7 @@ public class AbsoluteEncoderTest extends LinearOpMode {
 
     private DcMotorEx turretMotor;
 
-    // Constante calibrada por ti
+    // Constante calibrada por t
     private static final double TICKS_PER_DEGREE = 0.40;
 
     // Presets cada 45 grados hasta 360°
