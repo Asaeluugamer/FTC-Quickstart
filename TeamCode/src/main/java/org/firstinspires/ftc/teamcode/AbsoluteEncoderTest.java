@@ -6,6 +6,8 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.subsystems.Shooter;
+
 /**
  * Prueba de la torreta con presets cada 45 grados (0 a 360).
  *
@@ -17,26 +19,26 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  *   RT                     -> prender / apagar el shooter (motor "shooter")
  *   D-pad der. / izq.      -> subir / bajar la velocidad del shooter (de 0.05 en 0.05)
  *   LT (mantener)          -> intake mete piezas (motor "intake"; el mismo empuja al shooter)
- *   Stick derecho arriba/abajo -> intake a mano en los dos sentidos (abajo = al revés, para desatorar)
+ *   Stick derecho arriba/abajo -> intake al máximo en los dos sentidos (abajo = al revés, para desatorar)
  *
- * El shooter usa el mismo control que TurretTeleOp (sin encoder, compensado con la batería).
+ * El shooter usa el subsistema Shooter (sin encoder, compensado con la batería).
  *
- * Cuando encuentres los valores que funcionan bien, cópialos a TurretTeleOp.java:
- *   MAX_POWER -> TURRET_MAX_POWER
- *   MIN_POWER -> TURRET_MIN_POWER
- *   KP        -> TURRET_KP
+ * Cuando encuentres los valores que funcionan bien, cópialos a subsystems/Turret.java:
+ *   MAX_POWER -> MAX_POWER
+ *   MIN_POWER -> MIN_POWER
+ *   KP        -> KP
  */
 @TeleOp(name = "Torreta: Presets c/ Ciclo 360 a 0", group = "Robot")
 public class AbsoluteEncoderTest extends LinearOpMode {
 
     private DcMotorEx turretMotor;
-    private TurretTeleOp.ShooterController shooter;
+    private Shooter shooter;
 
-    /** Velocidad del shooter de 0 a 1 (igual que SHOOTER_SPEED en TurretTeleOp). */
+    /** Velocidad del shooter de 0 a 1 (igual que Shooter.DEFAULT_SPEED). */
     private double shooterSpeed = 0.8;
 
     private DcMotor intake;
-    /** Potencia del intake con LT. Cambia el signo si gira al revés (igual que INTAKE_POWER en TurretTeleOp). */
+    /** Potencia del intake con LT. Cambia el signo si gira al revés (igual que Intake.INTAKE_POWER). */
     private static final double INTAKE_POWER = 1.0;
 
     // Constante calibrada por t
@@ -66,10 +68,11 @@ public class AbsoluteEncoderTest extends LinearOpMode {
         turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE); // Freno activo
 
-        shooter = new TurretTeleOp.ShooterController(hardwareMap, "shooter");
+        shooter = new Shooter(hardwareMap);
         shooter.stop();
 
         intake = hardwareMap.get(DcMotor.class, "intake");
+        intake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER); // potencia directa, sin límite de velocidad por encoder
         intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         intake.setPower(0);
 
@@ -115,10 +118,10 @@ public class AbsoluteEncoderTest extends LinearOpMode {
             // ---- Intake ----
             double intakePower;
             double stick = -gamepad1.right_stick_y; // arriba = positivo
-            if (gamepad1.left_trigger > 1) {
+            if (gamepad1.left_trigger > 0.5) {
                 intakePower = INTAKE_POWER;
             } else if (Math.abs(stick) > 0.1) {
-                intakePower = stick * INTAKE_POWER;
+                intakePower = Math.signum(stick) * INTAKE_POWER; // siempre al máximo, solo cambia el sentido
             } else {
                 intakePower = 0;
             }
