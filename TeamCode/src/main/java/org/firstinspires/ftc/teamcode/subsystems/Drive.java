@@ -17,6 +17,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class Drive {
 
     // ---------- Ajustes ----------
+    public static boolean FIELD_CENTRIC = false;
     public static double HEADING_KP = 1.2;
     public static double HEADING_KD = 0.08;
     public static double MAX_CORRECTION = 0.6;

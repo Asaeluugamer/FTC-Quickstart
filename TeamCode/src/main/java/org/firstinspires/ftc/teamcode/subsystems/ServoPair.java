@@ -14,8 +14,8 @@ public class ServoPair {
     public static String RIGHT_NAME = "servo2";
     /** servo2 está en espejo, por eso gira al revés para mover la pieza igual. */
     public static boolean RIGHT_REVERSED = true;
-    public static double POS_BASE = 0.130;   // posición al iniciar
-    public static double POS_ABAJO = 0.880;  // posición abajo
+    public static double POS_BASE = 0.0;   // posición al iniciar
+    public static double POS_ABAJO = 0.670;  // posición abajo
 
     private final Servo left;
     private final Servo right;

@@ -23,9 +23,9 @@ public class Turret {
     public static double ZERO_OFFSET_DEG = 0;
 
     /** Límites del cable: una sola vuelta, de MIN_DEG a MAX_DEG (0 = frente del robot). */
-    public static double MIN_DEG = 0, MAX_DEG = 360;
+    public static double MIN_DEG = -90, MAX_DEG = 90;
     /** Cuánto se puede pasar el objetivo del límite antes de regresarse por el otro lado. */
-    public static double UNWIND_MARGIN_DEG = 15;
+    public static double UNWIND_MARGIN_DEG = 9;
     /** Se considera "apuntando" si el error es menor a esto. */
     public static double AIM_OK_DEG = 5;
 
@@ -35,9 +35,9 @@ public class Turret {
     /** Compensa que el robot gire: la torreta gira al revés al mismo tiempo. */
     public static double KF_ROBOT_TURN = 0.0025; // potencia por grado/segundo del robot
     public static double MIN_POWER = 0.15;     // para vencer la fricción
-    public static double MAX_POWER = 0.8;
+    public static double MAX_POWER = 0.65;
     public static double TOLERANCE_DEG = 1.0;
-    public static double MANUAL_POWER = 0.4;
+    public static double MANUAL_POWER = 0.65;
 
     private final DcMotorEx motor;
     private double lastDeg;
