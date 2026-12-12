@@ -116,11 +116,14 @@ public class Drive {
             turnPower = 0;
         }
 
-        // Field-centric: rotar el joystick al marco del robot
-        double rel = heading - driverForwardHeading;
-        double cos = Math.cos(rel), sin = Math.sin(rel);
-        double robotForward = forward * cos + left * sin;
-        double robotLeft = -forward * sin + left * cos;
+        double robotForward = forward, robotLeft = left;
+        if (FIELD_CENTRIC) {
+            // Field-centric: rotar el joystick al marco del robot
+            double rel = heading - driverForwardHeading;
+            double cos = Math.cos(rel), sin = Math.sin(rel);
+            robotForward = forward * cos + left * sin;
+            robotLeft = -forward * sin + left * cos;
+        }
 
         drivetrain.drive(new DrivePowers(robotForward, robotLeft, turnPower), true);
         lastTurn = turnPower;
